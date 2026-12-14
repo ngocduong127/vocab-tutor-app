@@ -5,6 +5,25 @@
 <title>VocabNest – Thư viện từ vựng</title>
 <meta name="claude:search" content="Web app học từ vựng tiếng Anh cho học sinh với thư viện nhiều folder. Mỗi file .docx/.pdf tải lên thành một folder, tự tách thành các mục (Part, Unit, tiêu đề), chỉnh sửa từ trong bảng, đổi tên, gộp mục và học bằng flashcard. Giao diện sáng, pastel.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2b8c9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="VocabNest">
+<meta name="description" content="Học từ vựng tiếng Anh theo thư viện, folder và mục con – flashcard, sắp xếp chữ, nối từ, điền từ, theo dõi tiến độ.">
+<link id="manifest" rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%20%22VocabNest%20%E2%80%93%20H%E1%BB%8Dc%20t%E1%BB%AB%20v%E1%BB%B1ng%22%2C%20%22short_name%22%3A%20%22VocabNest%22%2C%20%22description%22%3A%20%22H%E1%BB%8Dc%20t%E1%BB%AB%20v%E1%BB%B1ng%20ti%E1%BA%BFng%20Anh%20theo%20th%C6%B0%20vi%E1%BB%87n%2C%20folder%20v%C3%A0%20m%E1%BB%A5c%20con%22%2C%20%22lang%22%3A%20%22vi%22%2C%20%22start_url%22%3A%20%22.%2F%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22theme_color%22%3A%20%22%23f2b8c9%22%2C%20%22background_color%22%3A%20%22%23f3ecef%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%252064%252064%27%253E%253Crect%2520width%3D%2764%27%2520height%3D%2764%27%2520rx%3D%2714%27%2520fill%3D%27%2523f9dce4%27%2F%253E%253Cpath%2520d%3D%27M32%252054C8%252038%252010%252014%252024%252014C28%252014%252031%252016%252032%252020C33%252016%252036%252014%252040%252014C54%252014%252056%252038%252032%252054Z%27%2520fill%3D%27%2523e598b0%27%2520stroke%3D%27%25231c1b1e%27%2520stroke-width%3D%273%27%2520stroke-linejoin%3D%27round%27%2F%253E%253Cpath%2520d%3D%27M20%252022q3-4%25207-3%27%2520stroke%3D%27%2523fff%27%2520stroke-width%3D%273%27%2520stroke-linecap%3D%27round%27%2520fill%3D%27none%27%2F%253E%253C%2Fsvg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23f9dce4'/%3E%3Cpath%20d='M32%2054C8%2038%2010%2014%2024%2014C28%2014%2031%2016%2032%2020C33%2016%2036%2014%2040%2014C54%2014%2056%2038%2032%2054Z'%20fill='%23e598b0'%20stroke='%231c1b1e'%20stroke-width='3'%20stroke-linejoin='round'/%3E%3Cpath%20d='M20%2022q3-4%207-3'%20stroke='%23fff'%20stroke-width='3'%20stroke-linecap='round'%20fill='none'/%3E%3C/svg%3E">
+<link id="icon512" rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link id="touchicon" rel="apple-touch-icon" href="./icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VocabNest">
+<meta property="og:title" content="VocabNest – Học từ vựng đáng yêu">
+<meta property="og:description" content="Tải file từ vựng, tự chia folder và mục con, học bằng flashcard và mini game, theo dõi tiến độ mỗi ngày.">
+<meta property="og:image" content="./thumbnail.png">
+<meta property="og:image:alt" content="VocabNest – ứng dụng học từ vựng phong cách soft-pink">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VocabNest – Học từ vựng đáng yêu">
+<meta name="twitter:image" content="./thumbnail.png">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=VT323&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -12,7 +31,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
   :root{--a:#f2b8c9;--b:#f9dce4;--d:#b4506f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-  body{background:#f3ecef radial-gradient(#e6d3da 1px,transparent 1.3px) 0 0/18px 18px;color:#3a2f35;font-family:'Nunito','Segoe UI',system-ui,sans-serif}
+  body{color:#3a2f35;font-family:'Nunito','Segoe UI',system-ui,sans-serif}
+  .bgfx{background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='260'%20height='260'%3E%3Cpath%20transform='translate(14%2020)%20scale(.5)'%20d='M32%2054C8%2038%2010%2014%2024%2014C28%2014%2031%2016%2032%2020C33%2016%2036%2014%2040%2014C54%2014%2056%2038%2032%2054Z'%20fill='%23f2b8c9'%20fill-opacity='.45'/%3E%3Cpath%20transform='translate(160%2036)'%20d='M0%203h3V0h3v3h3v3H6v3H3V6H0z'%20fill='%23e598b0'%20fill-opacity='.4'/%3E%3Cg%20fill='%23fff'%20fill-opacity='.7'%3E%3Ccircle%20cx='198'%20cy='156'%20r='10'/%3E%3Ccircle%20cx='213'%20cy='150'%20r='14'/%3E%3Ccircle%20cx='230'%20cy='157'%20r='9'/%3E%3Crect%20x='196'%20y='156'%20width='36'%20height='10'%20rx='5'/%3E%3C/g%3E%3Cpath%20transform='translate(96%20150)%20scale(.38)'%20d='M32%2054C8%2038%2010%2014%2024%2014C28%2014%2031%2016%2032%2020C33%2016%2036%2014%2040%2014C54%2014%2056%2038%2032%2054Z'%20fill='%23c9b6f0'%20fill-opacity='.45'/%3E%3Cpath%20transform='translate(40%20205)'%20d='M0%203h3V0h3v3h3v3H6v3H3V6H0z'%20fill='%23f2d57e'%20fill-opacity='.55'/%3E%3Cpath%20transform='translate(120%2070)%20scale(.3)'%20d='M32%2054C8%2038%2010%2014%2024%2014C28%2014%2031%2016%2032%2020C33%2016%2036%2014%2040%2014C54%2014%2056%2038%2032%2054Z'%20fill='%239fd8b4'%20fill-opacity='.4'/%3E%3Cpath%20transform='translate(214%20216)'%20d='M0%203h3V0h3v3h3v3H6v3H3V6H0z'%20fill='%23c9b6f0'%20fill-opacity='.45'/%3E%3C/svg%3E") 0 0/260px 260px,radial-gradient(#e6d3da 1px,transparent 1.3px) 0 0/18px 18px #f3ecef}
   .px{font-family:'VT323','Courier New',monospace;letter-spacing:.03em}
   #prog{font-family:'VT323','Courier New',monospace;font-size:1.5rem;color:var(--d)}
   .text-slate-500{color:#8a7a82!important}.text-slate-400{color:#a8979f!important}.text-slate-300{color:#cbbcc3!important}
@@ -63,7 +83,7 @@
   .front{background:var(--b);color:var(--d)}
 </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen bgfx">
 <main class="max-w-6xl mx-auto px-4 py-8">
   <div class="flex flex-wrap items-center gap-2 mb-4">
     <div class="relative">
@@ -110,7 +130,7 @@
 </main>
 
 <div id="modal" class="hidden fixed inset-0 overflow-y-auto p-4" style="z-index:60;background:rgba(60,40,50,.35)"></div>
-<div id="gate" class="hidden fixed inset-0 overflow-y-auto p-4" style="z-index:100;background:#f3ecef radial-gradient(#e6d3da 1px,transparent 1.3px) 0 0/18px 18px"></div>
+<div id="gate" class="hidden fixed inset-0 overflow-y-auto p-4 bgfx" style="z-index:100"></div>
 <div id="dropVeil" class="hidden fixed inset-0 flex items-center justify-center p-6 text-center" style="z-index:80;background:rgba(246,239,242,.92);pointer-events:none"><div class="card dash px-8 py-10" style="border:3px dashed var(--a)"><div class="px text-5xl">⬇</div><div class="font-extrabold text-xl">Thả file vào đây</div><div class="text-sm text-slate-500 mt-1">.json = nạp / gộp dữ liệu · file từ vựng = tạo folder mới</div></div></div>
 <div id="toast" class="hidden fixed left-0 right-0 flex justify-center px-3" style="z-index:90;pointer-events:none;bottom:calc(1rem + env(safe-area-inset-bottom,0px))"></div>
 <div id="range" class="hidden fixed inset-0 z-40 overflow-y-auto p-4" style="background:rgba(246,239,242,.97)"></div>
@@ -172,7 +192,7 @@ class Library {
     this.draft = d.draft && typeof d.draft === 'object' ? { text: String(d.draft.text || ''), due: String(d.draft.due || '') } : { text: '', due: '' };   // bản soạn lời dặn
   }
   data(){ const { id, name, desc, emoji, pal, folders, ranges, hw, draft } = this; return { id, name, desc, emoji, pal, folders, ranges, hw, draft }; }
-  static mk(name, secs){ return { id: uid(), name, sections: secs.map(s => ({ id: uid(), title: s.title, words: s.words })) }; }
+  static mk(name, secs){ return { id: uid(), name, rest: secs.rest || [], tail: secs.tail || [], sections: secs.map(s => ({ id: uid(), title: s.title, words: s.words, src: s.src || [] })) }; }
   add(name, secs){ const f = Library.mk(name, secs); this.folders.unshift(f); this.save(); return f; }
   get(id){ return this.folders.find(f => f.id === id); }
   count(f){ return f.sections.reduce((n, s) => n + s.words.length, 0); }
@@ -456,12 +476,12 @@ class VocabParser {
     return l === l.toUpperCase() && l !== l.toLowerCase() && l.length >= 4 && l.split(/\s+/).length <= 10
       && !this.POS.test(l) && !this.isIPA(l);
   }
-  static pair(l){
+  static pair(l, loose){
     const m = l.match(this.SPLIT); if (!m) return null;
     const en = m[1].trim(), vi = m[2].trim();
     if (!this.EN.test(en) || en.split(/\s+/).length > 6 || this.DIA.test(en)) return null;
     if (this.isIPA(vi) || this.POS.test(vi) || vi.length > 150) return null;
-    return (this.DIA.test(vi) || l.includes('\t')) ? { en, vi } : null;
+    return (loose || this.DIA.test(vi) || l.includes('\t')) ? { en, vi } : null;
   }
   static isExercise(l){
     const w = l.trim().split(/\s+/).length;
@@ -477,24 +497,45 @@ class VocabParser {
     return this.EN.test(n) && !this.DIA.test(n) && !this.POS.test(n) && !this.isIPA(n) && this.DIA.test(n2) && !this.isIPA(n2);
   }
   // trả về [{title, words:[{en,vi}]}]
-  static parse(text){
+  // dòng "từ /phiên âm/ (từ loại) nghĩa" trên 1 hàng -> "từ<TAB>nghĩa" (tách riêng phiên âm và từ loại)
+  static inline(l){
+    const ipa = /\s*(?:\/[^\/\s][^\/]*\/|\[[^\]]+\])\s*/g, hasI = ipa.test(l);
+    const tk = (hasI ? l.replace(ipa, '  ') : l).split(/\s+/).filter(Boolean), d = tk.findIndex(x => this.DIA.test(x));
+    if (d < 1) return null;
+    let e = d; while (e > 1 && this.POS.test(tk[e - 1])) e--;
+    if (!hasI && e === d) return null;
+    const en = tk.slice(0, e).join(' ');
+    return en.split(' ').length <= 6 && this.EN.test(en) ? en + '\t' + tk.slice(d).join(' ') : null;
+  }
+  // từ dòng i trở đi có phải danh sách từ vựng rõ ràng (2 cặp liền nhau, hoặc số + từ + phiên âm)? -> thoát khỏi vùng bài tập
+  static vstart(L, i){
+    const g = k => (L[k] || '').replace(/^[\u0001\u0002]/, ''), q = k => !this.isExercise(g(k)) && this.pair(g(k).replace(/^\d{1,3}\s*[.)]\s*/, ''));
+    return !!((q(i) && q(i + 1)) || (this.NUM.test(g(i)) && this.EN.test(g(i + 1)) && !this.DIA.test(g(i + 1)) && this.isIPA(g(i + 2))));
+  }
+  // Phân loại từng dòng: section (tiêu đề), exercise (vùng bài tập -> tail), vocab (thành từ), ambiguous (chưa chắc / chưa khớp -> rest).
+  // Gặp bài tập chỉ tạm bỏ qua vùng đó; có tiêu đề mới hoặc danh sách từ rõ ràng phía sau thì nhận từ trở lại.
+  static parse(text, opt = {}){
     const L = text.normalize('NFC').split(/\r?\n/).map(r => r.replace(/\u00a0/g, ' ').trim()).filter(Boolean);
-    const seen = new Set(), secs = [];
-    let cur = { title: '', words: [] }, b = null;
+    const seen = new Set(), secs = [], rest = [], tail = [];
+    const miss = t => { t = String(t).trim().slice(0, 300); if (t && rest.length < 500) rest.push(t); };
+    const tl = t => { if (tail.length < 400) tail.push(t.slice(0, 300)); };
+    let cur = { title: '', words: [], src: [] }, b = null, ex = false;
+    const src = t => { if (cur.src.length < 1500) cur.src.push(t.slice(0, 300)); };
     const add = (en, vi) => {
-      en = en.replace(/\s+/g, ' ').trim(); vi = vi.replace(/\s+/g, ' ').trim();
+      en = en.replace(/\s*\/[^\/]+\/\s*/g, ' ').replace(/\s*\((?:n|v|a|adj|adv|np|vp|prep|conj|pron|det|idiom|phr)(?:[\/.,][a-z]+)*\.?\)\s*$/i, '').replace(/\s+/g, ' ').trim();
+      vi = vi.replace(/\s+/g, ' ').trim();
       const k = en.toLowerCase();
       if (!en || !vi || en.length > 60 || seen.has(k)) return;
       seen.add(k); cur.words.push({ en, vi });
     };
-    const flush = () => { if (b) this.emit(b, add); b = null; };
+    const flush = () => { if (b) this.emit(b, add, miss); b = null; };
     const head = t => {
       flush();
       t = t.replace(/^[\s\-–—:.]+|[\s\-–—:.]+$/g, '').slice(0, 60);
-      if (cur.words.length) { secs.push(cur); cur = { title: t, words: [] }; }
+      if (cur.words.length) { secs.push(cur); cur = { title: t, words: [], src: [] }; }
       else cur.title = cur.title ? (cur.title + ' – ' + t).slice(0, 80) : t;
     };
-    const fresh = num => ({ num, en: [], ipa: 0, pos: 0, vi: [] });
+    const fresh = num => ({ num, en: [], ipa: 0, pos: 0, vi: [], raw: [] });
     for (let i = 0; i < L.length; i++) {
       let l = L[i];
       const forced = l[0] === '\u0002';
@@ -502,16 +543,18 @@ class VocabParser {
       const marked = l[0] === this.BOLD;
       if (marked) l = l.slice(1).trim();
       if (!l) continue;
-      if (this.isExercise(l)) break;
+      if (this.isExercise(l)) { if (opt.force) continue; flush(); ex = true; tl(l); continue; }
+      if (ex) {
+        if (forced || this.HEAD.test(l) || this.ROMAN.test(l) || this.vstart(L, i)) ex = false;
+        else { tl(l); continue; }
+      }
       if (forced) { head(l); continue; }
       const wc = l.split(/\s+/).length;
-      if (wc >= 8 && !this.DIA.test(l) && !this.isIPA(l) && /[a-z]/.test(l)) {   // câu/đoạn văn dài
-        if (cur.words.length || secs.length || (b && b.vi.length)) break;
-        continue;
-      }
+      if (wc >= 8 && !this.DIA.test(l) && !this.isIPA(l) && /[a-z]/.test(l)) { src(l); miss(l); continue; }   // câu / đoạn văn dài = chưa chắc chắn
       const mid = b && b.en.length && !b.vi.length;
       if (this.HEAD.test(l) || this.ROMAN.test(l) || (!mid && (marked || this.isUpper(l)) && this.headOK(L, i))) { head(l); continue; }
-      const p = this.pair(l.replace(/^\d{1,3}\s*[.)]\s*/, ''));
+      src(l);
+      const l2 = l.replace(/^\d{1,3}\s*[.)]\s*/, ''), il = this.inline(l2), p = this.pair(il || l2, opt.force);
       if (p) { flush(); add(p.en, p.vi); continue; }
       let parts = [l];
       const m = l.match(/^(\d{1,3})\s*[.)]\s*(.+)$/) || l.match(/^(\d{1,3})\s+(?=[A-Za-z\/])(.+)$/);
@@ -519,6 +562,7 @@ class VocabParser {
       for (const s of parts) {
         if (this.NUM.test(s)) { flush(); b = fresh(true); continue; }
         if (!b) b = fresh(false);
+        b.raw.push(s);
         if (this.isIPA(s)) { b.ipa += this.ipaCount(s); continue; }
         if (this.POS.test(s)) { b.pos++; continue; }
         const post = b.ipa || b.pos;
@@ -532,10 +576,36 @@ class VocabParser {
     flush();
     if (cur.words.length) secs.push(cur);
     secs.forEach(s => { if (!s.title) s.title = secs.length === 1 ? 'Tất cả từ vựng' : 'Mở đầu'; });
+    secs.rest = rest; secs.tail = tail;
     return secs;
   }
-  static emit(b, add){
-    if (!b.en.length || !b.vi.length) return;
+  // tách lại từng dòng theo chế độ: 'auto' (nhận diện khối như bộ lọc chính), 'dash' (dấu - – : ), 'col' (cột / tab / khoảng trắng)
+  static parseMode(text, mode){
+    if (mode !== 'dash' && mode !== 'col') { const s = this.parse(text, { force: true }); return { words: s.flatMap(x => x.words), rest: s.rest }; }
+    const words = [], rest = [], seen = new Set(), cl = t => t.replace(/\s*\/[^\/]+\/\s*/g, ' ').replace(/\s+/g, ' ').trim();
+    for (let l of text.split(/\r?\n/)) {
+      l = l.replace(/^[\u0001\u0002]/, '').replace(/\u00a0/g, ' ').trim().replace(/^(?:\d{1,3}\s*[.)]|[•▪●·-])\s*/, '');
+      if (!l || this.NUM.test(l) || this.HEAD.test(l) || /_{2,}/.test(l)) continue;
+      let en = '', vi = '';
+      if (mode === 'dash') { const m = l.match(/^(.+?)\s*(?:\s[-–—]\s|[–—]|:)\s*(.+)$/); if (m) { en = cl(m[1]); vi = cl(m[2]); } }
+      else {
+        const c = l.replace(/\/[^\/]+\//g, '  ').split(/\t+| {2,}/).map(x => x.trim()).filter(x => x && !this.POS.test(x));
+        if (c.length >= 2) { en = c[0]; const vt = cl(c.slice(1).join(' ')).split(' '); while (vt.length > 1 && this.POS.test(vt[0])) vt.shift(); vi = vt.join(' '); }
+        else if (c.length) {
+          const tk = c[0].split(/\s+/).filter(x => !this.POS.test(x) || x.length > 3), d = tk.findIndex(x => this.DIA.test(x));
+          if (d > 0) { en = tk.slice(0, d).join(' '); vi = tk.slice(d).join(' '); } else if (tk.length === 2) { en = tk[0]; vi = tk[1]; }
+          if (/[–—:=|]/.test(en)) en = vi = '';   // có dấu phân cách rõ -> để dòng này cho chế độ Dấu
+        }
+      }
+      if (en && vi && this.DIA.test(en) && !this.DIA.test(vi)) [en, vi] = [vi, en];
+      en = en.replace(/\s*\((?:n|v|a|adj|adv|np|vp|prep|conj|pron|det|idiom|phr)(?:[\/.,][a-z]+)*\.?\)\s*$/i, '').trim();
+      if (en && vi && en.split(/\s+/).length <= 6 && en.length <= 60 && !this.DIA.test(en)) { const k = en.toLowerCase(); if (!seen.has(k)) { seen.add(k); words.push({ en, vi }); } }
+      else if (rest.length < 500) rest.push(l.slice(0, 300));
+    }
+    return { words, rest };
+  }
+  static emit(b, add, miss){
+    if (!b.en.length || !b.vi.length) { b.raw.forEach(miss); return; }
     let en = b.en, k = b.ipa || en.length;
     if (!b.num && !b.ipa) { en = [en[en.length - 1]]; k = 1; }
     if (k > en.length) en = en.flatMap(s => s.split(/\s*\/\s*/).filter(Boolean));
@@ -543,14 +613,14 @@ class VocabParser {
     if (en.length > k && k === 1) en = [en.join(' ')];
     k = en.length;
     let vi = b.vi.slice();
-    while (vi.length > k) {
-      const i = vi.findIndex((s, j) => j < vi.length - 1 && this.STOP.test(s));
+    while (vi.length > k) {   // nối các dòng nghĩa tiếng Việt bị xuống hàng vào đúng từ phía trên
+      const i = vi.findIndex((s, j) => j < vi.length - 1 && (this.STOP.test(s) || /[,;(\/-]$/.test(s) || /^(?:[,;)]|(?:và|hoặc|của|với|để|là|cho)\s)/i.test(vi[j + 1])));
       if (i < 0) break;
       vi.splice(i, 2, vi[i] + ' ' + vi[i + 1]);
     }
     if (vi.length > k) vi = [...vi.slice(0, k - 1), vi.slice(k - 1).join(' ')];
     if (vi.length === 1 && en.length > 1) return add(b.en.join(' '), vi[0]);
-    en.forEach((e, i) => { if (vi[i]) add(e, vi[i]); });
+    en.forEach((e, i) => { if (vi[i]) add(e, vi[i]); else miss(e); });
   }
 }
 VocabParser.CUT = /^\W*(exercises?|bài\s*tập|practice|homework|quiz)(?![A-Za-z])/i;
@@ -651,13 +721,13 @@ class FileReaderService {
     const P = VocabParser, a = l.slice(0, i).replace(/^"/, '').trim(), b = l.slice(i + 1).trim();
     return !!b && ((P.EN.test(a) && !P.DIA.test(a)) || /^\d{1,3}$/.test(a)) && (csv || d !== ',' || P.DIA.test(b));
   }
-  static delim(L, csv){
+  static delim(L, csv, force){
     const ne = [];
-    for (const l of L) { const t = l.replace(/^\u0002/, '').trim(); if (!t) continue; if (VocabParser.isExercise(t)) break; ne.push(l); }
-    return ['\t', ';', ','].find(d => ne.length && ne.filter(l => this.hit(l, d, csv)).length / ne.length >= .5) || null;
+    for (const l of L) { const t = l.replace(/^\u0002/, '').trim(); if (!t) continue; if (!force && VocabParser.isExercise(t)) break; ne.push(l); }
+    return ['\t', ';', ','].find(d => ne.length && ne.filter(l => this.hit(l, d, csv)).length / ne.length >= (force ? .15 : .5)) || null;
   }
   // .txt / .md / .csv: tự nhận dấu phân cách; markdown: tiêu đề # thành mục, bảng | a | b |, gạch đầu dòng
-  static plain(t, ext){
+  static plain(t, ext, force){
     const md = ext === 'md' || ext === 'markdown', csv = ext === 'csv';
     const L = t.replace(/^\uFEFF/, '').split(/\r?\n/).map(l => {
       l = l.replace(/^\s*[•▪●·]\s*/, '');
@@ -665,13 +735,16 @@ class FileReaderService {
       const m = l.match(/^\s{0,3}#{1,6}\s+(.*)$/);
       return m ? '\u0002' + m[1].replace(/[*`]/g, '') : l.replace(/^\s*[-*+]\s+/, '').replace(/[*`]/g, '');
     });
-    const d = this.delim(L, csv), out = [];
+    const d = this.delim(L, csv, force), out = [];
     L.forEach(l => {
       if (md && /^\s*\|.*\|\s*$/.test(l)) {
         const c = l.trim().slice(1, -1).split('|').map(x => x.trim());
         if (!c.every(x => /^:?-{2,}:?$/.test(x))) out.push(...this.rowLines(c));
-      } else if (d && this.hit(l, d, csv)) out.push(...this.rowLines(this.splitQ(l, d)));
-      else out.push(l);
+      } else {
+        const dd = force ? ['\t', ';', ','].find(x => this.hit(l, x, csv)) : (d && this.hit(l, d, csv) ? d : null);   // dán thủ công: mỗi dòng tự nhận dấu phân cách
+        if (dd) out.push(...this.rowLines(this.splitQ(l, dd)));
+        else out.push(l);
+      }
     });
     return out.join('\n');
   }
@@ -1033,6 +1106,77 @@ class UIController {
       h('div', { class: 'flex justify-end gap-2 mt-4' }, btn('Hủy', 'btn-soft', close), btn('⬇ Xuất', 'btn-main', go))));
     M.scrollTop = 0; M.classList.remove('hidden'); setTimeout(() => txt.focus());
   }
+  // "Lọc thêm từ": chọn chế độ tách, lọc lại 1 mục, cứu các dòng bị loại / chưa chắc chắn (sửa ngay tại chỗ), dán nhanh danh sách
+  moreCard(f){
+    const S = this.s, tab = S.mtab === 'tail' ? 'tail' : 'rest', src = f[tab] || [], sel = S.sel || (S.sel = new Set()), mode = S.fmode || 'auto', rows = S.rows || (S.rows = {});
+    if (!f.sections.some(x => x.id === S.tsec)) S.tsec = f.sections.length ? f.sections[0].id : null;
+    const secT = () => f.sections.find(x => x.id === S.tsec);
+    const msg = h('p', { class: 'text-sm font-bold mt-2 min-h-[1.25rem]', style: 'color:var(--d)' }, S.msg || '');
+    const say = t => { S.msg = t; msg.textContent = t; }, cnt = h('span', { class: 'tag px' }), upd = () => { cnt.textContent = 'đã chọn ' + sel.size + '/' + src.length; };
+    const parse = text => VocabParser.parseMode(mode === 'auto' ? FileReaderService.plain(text, 'txt', true) : text, mode);
+    const addWords = (words, done) => {
+      const sec = secT(); if (!sec) return say('Hãy thêm một mục trước (nút ＋ Thêm mục).');
+      const r = { add: 0, upd: 0 }; Merge.words(sec.words, words, r); this.save(); sfx.play('create');
+      S.msg = '✔ Đã thêm ' + r.add + ' từ' + (r.upd ? ', cập nhật ' + r.upd : '') + ' vào "' + sec.title + '".';
+      if (done) done(); this.render();
+    };
+    const run = (text, done) => { const w = parse(text).words; if (!w.length) return say('Không nhận được cặp từ – nghĩa nào. Thử đổi chế độ tách hoặc dạng "từ - nghĩa".'); addWords(w, done); };
+    const refilter = () => {   // lọc lại toàn bộ văn bản gốc của mục theo chế độ đang chọn (giữ điểm nhớ, có hoàn tác)
+      const sec = secT(); if (!sec) return say('Hãy chọn một mục.');
+      if (!(sec.src || []).length) return say('Mục này chưa lưu văn bản gốc – hãy tải lại file hoặc dùng ô dán nhanh.');
+      const out = VocabParser.parseMode(sec.src.join('\n'), mode);
+      if (!out.words.length) return say('Chế độ này không nhận được từ nào – giữ nguyên mục.');
+      const old = new Map(sec.words.map(w => [w.en.toLowerCase(), w]));
+      S.undo = { fid: f.id, sid: sec.id, words: sec.words, rest: f.rest };
+      sec.words = out.words.map(w => { const o = old.get(w.en.toLowerCase()), n = { ...w }; if (o) ['t', 'm', 'x'].forEach(k => { if (o[k]) n[k] = o[k]; }); return n; });
+      f.rest = [...new Set([...(f.rest || []), ...out.rest])].slice(0, 500);
+      this.save(); sfx.play('create'); S.msg = '✔ Lọc lại "' + sec.title + '": ' + sec.words.length + ' từ (trước đó ' + S.undo.words.length + ').'; this.render();
+    };
+    const tsel = h('select', { class: 'cell', style: 'width:auto;max-width:100%;border-color:var(--a);background:#fff', onchange: e => { S.tsec = e.target.value; } },
+      f.sections.map((x, i) => h('option', { value: x.id }, 'Mục ' + (i + 1) + ': ' + x.title)));
+    if (S.tsec) tsel.value = S.tsec;
+    const tabBtn = (k, l) => btn(l + ' (' + (f[k] || []).length + ')', tab === k ? 'btn-main' : 'btn-soft', () => { S.mtab = k; S.rows = {}; sel.clear(); S.msg = ''; this.render(); });
+    const guess = t => { const w = VocabParser.parseMode(t, 'dash').words[0] || VocabParser.parseMode(t, 'col').words[0]; return w ? [w.en, w.vi] : VocabParser.DIA.test(t) ? ['', t] : [t, '']; };
+    const row = (t, i) => {
+      const cb = h('input', { type: 'checkbox', style: 'flex:none;width:1.1rem;height:1.1rem', onchange: e => { e.target.checked ? sel.add(i) : sel.delete(i); upd(); } });
+      cb.checked = sel.has(i);
+      if (tab === 'tail') return h('label', { class: 'flex items-start gap-2 py-1 border-b border-slate-100', style: 'cursor:pointer' }, cb, h('span', { style: 'word-break:break-word' }, t));
+      const g = rows[i] || (rows[i] = guess(t)), ip = j => h('input', { class: 'cell', style: 'flex:1;min-width:7rem;border-color:var(--a);background:#fff', value: g[j], placeholder: j ? 'nghĩa tiếng Việt' : 'từ tiếng Anh', oninput: e => { g[j] = e.target.value; } });
+      return h('div', { class: 'py-2 border-b border-slate-100' },
+        h('label', { class: 'flex items-start gap-2 text-xs text-slate-400 mb-1', style: 'cursor:pointer' }, cb, h('span', { style: 'word-break:break-word' }, t)),
+        h('div', { class: 'flex flex-wrap gap-2', style: 'padding-left:1.6rem' }, ip(0), ip(1)));
+    };
+    const list = h('div', { class: 'overflow-y-auto text-sm p-2', style: 'max-height:18rem;border-radius:1rem;background:#fff;border:1.5px solid var(--a)' },
+      src.length ? src.map(row) : h('p', { class: 'text-slate-400 p-2' }, tab === 'rest' ? 'Không có dòng nào bị loại / chưa chắc chắn.' : 'Không có phần bài tập nào bị loại.'));
+    const addRows = () => {
+      if (!sel.size) return say('Hãy tích chọn ít nhất một dòng.');
+      const ok = [...sel].sort((a, b) => a - b).filter(i => rows[i] && rows[i][0].trim() && rows[i][1].trim());
+      if (!ok.length) return say('Các dòng đã chọn còn thiếu từ hoặc nghĩa – hãy điền vào ô.');
+      addWords(ok.map(i => ({ en: rows[i][0].trim(), vi: rows[i][1].trim() })), () => { f.rest = src.filter((_, i) => !ok.includes(i)); S.rows = {}; sel.clear(); });
+    };
+    const ta = h('textarea', { class: 'cell', rows: 4, style: 'border-color:var(--a);background:#fff;resize:vertical', placeholder: 'Dán danh sách bổ sung, mỗi dòng một cặp:\ncat - con mèo\ndog: con chó\nbird; con chim' });
+    upd();
+    return h('div', { class: 'card win p-5 mb-4', 'data-t': '✿ filter_more.exe' },
+      h('div', { class: 'flex flex-wrap items-center gap-2 mb-2' }, h('b', {}, '🔎 Lọc thêm từ'), h('span', { class: 'text-sm text-slate-500' }, 'mục:'), tsel),
+      h('div', { class: 'flex flex-wrap items-center gap-2 mb-3' }, h('span', { class: 'text-sm font-bold text-slate-500' }, 'Cách tách:'),
+        [['auto', 'Tự động'], ['dash', 'Dấu - / – / :'], ['col', 'Cột / Tab / Khoảng trắng']].map(([k, l]) => btn(l, mode === k ? 'btn-main' : 'btn-soft', () => { S.fmode = k; this.render(); })),
+        btn('🔁 Lọc lại mục này', 'btn-main', refilter), S.undo && S.undo.fid === f.id && btn('↩ Hoàn tác', 'btn-soft', () => {
+          const sec = f.sections.find(x => x.id === S.undo.sid); if (sec) { sec.words = S.undo.words; f.rest = S.undo.rest || []; }
+          S.undo = null; this.save(); S.msg = 'Đã hoàn tác lần lọc lại.'; this.render();
+        })),
+      h('div', { class: 'flex flex-wrap items-center gap-2 mb-2' }, tabBtn('rest', 'Dòng bị loại / Chưa chắc chắn'), tabBtn('tail', 'Bài tập đã loại'), cnt,
+        btn('Chọn tất cả', 'btn-soft', () => { src.forEach((_, i) => sel.add(i)); this.render(); }), btn('Bỏ chọn', 'btn-soft', () => { sel.clear(); this.render(); })),
+      tab === 'rest' && src.length > 0 && h('p', { class: 'text-xs text-slate-400 mb-2' }, 'Sửa từ / nghĩa ngay trong ô, tích chọn rồi bấm thêm vào mục.'),
+      list,
+      h('div', { class: 'flex flex-wrap gap-2 mt-3' }, tab === 'rest' && btn('＋ Thêm các dòng đã chọn vào mục', 'btn-main', addRows),
+        btn('🔎 Lọc thêm từ đoạn đã chọn', tab === 'rest' ? 'btn-soft' : 'btn-main', () => {
+          if (!sel.size) return say('Hãy tích chọn ít nhất một dòng.');
+          run([...sel].sort((a, b) => a - b).map(i => src[i]).join('\n'), () => { f[tab] = src.filter((_, i) => !sel.has(i)); S.rows = {}; sel.clear(); });
+        })),
+      h('div', { class: 'mt-4 pt-3', style: 'border-top:1.5px dashed var(--a)' }, h('div', { class: 'text-sm font-bold text-slate-500 mb-1' }, 'Hoặc dán nhanh danh sách từ – nghĩa'), ta,
+        h('div', { class: 'mt-2' }, btn('＋ Thêm từ đã dán', 'btn-main', () => { if (!ta.value.trim()) return say('Hãy dán danh sách từ – nghĩa vào ô trên.'); run(ta.value, () => { ta.value = ''; }); }))),
+      msg);
+  }
   // thẻ lời dặn nổi bật cho học sinh (thu gọn / đóng ×); lịch sử vẫn giữ trong hồ sơ
   renderNote(){
     const B = this.$('noteBox'), H = this.hub, n = H.notes[0], bt = this.$('btnNotes');
@@ -1145,7 +1289,7 @@ class UIController {
       msg));
     draw(); M.scrollTop = 0; M.classList.remove('hidden'); if (focus) setTimeout(() => nm.focus());
   }
-  openFolder(id){ this.s.view = 'folder'; this.s.fid = id; this.s.open = {}; this.render(); window.scrollTo(0, 0); }
+  openFolder(id){ this.s.view = 'folder'; this.s.fid = id; this.s.open = {}; this.s.more = false; this.s.sel = null; this.s.msg = ''; this.s.rows = {}; this.s.undo = null; this.render(); window.scrollTo(0, 0); }
   render(){
     this.renderBar(); this.renderNote(); this.$('profName').textContent = (this.tutor ? '🧑‍🏫 ' : '🎒 ') + this.prof.active.name;
     this.$('btnExport').textContent = '⬇ Xuất hồ sơ' + (Bk.big(this.prof.cur, this.hub.data()) ? ' ●' : '');
@@ -1191,8 +1335,10 @@ class UIController {
         btn('＋ Thêm mục', 'btn-soft', () => {
           const s = { id: uid(), title: 'Mục mới', words: [] };
           f.sections.push(s); this.s.open[s.id] = true; this.save(); sfx.play('create'); this.render();
-        })),
+        }),
+        btn('🔎 Lọc thêm từ' + ((f.rest || []).length + (f.tail || []).length ? ' (' + ((f.rest || []).length + (f.tail || []).length) + ')' : ''), this.s.more ? 'btn-main' : 'btn-soft', () => { this.s.more = !this.s.more; this.render(); })),
       h('p', { class: 'text-sm text-slate-500 mt-3 px-1 leading-relaxed' }, f.sections.map((s, i) => 'Mục ' + (i + 1) + ': ' + s.words.length + ' từ').join(' · ') || 'Chưa có mục nào', ' — tổng ' + this.lib.count(f) + ' từ. Mọi thay đổi được lưu tự động.')));
+    if (this.s.more) box.append(this.moreCard(f));
     f.sections.forEach((sec, si) => {
       const open = sec.id in this.s.open ? this.s.open[sec.id] : f.sections.length === 1;
       const rows = sec.words.map((w, wi) => h('tr', { class: 'border-t border-slate-100' },
@@ -1324,6 +1470,39 @@ document.addEventListener('click', e => {   // âm mặc định cho mọi nút 
   const txt = (el.textContent || '').trim();
   sfx.play(el.classList.contains('flip') ? 'flip' : (el.matches('.xbtn') && !el.matches('.sfxbtn')) || /^(Hủy|Đóng)$/.test(txt) ? 'close' : 'click');
 });
+(function pwa(){   // PWA: manifest với start_url thật; icon ./icon-512.png nếu có, nếu chưa có thì vẽ icon PNG dự phòng
+  try {
+    const root = location.href.split('#')[0], abs = u => { try { return new URL(u, root).href; } catch(e){ return u; } };
+    const png = n => {
+      try {
+        const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), k = n / 64;
+        x.fillStyle = '#f9dce4'; x.fillRect(0, 0, n, n); x.scale(k, k);
+        const p = new Path2D('M32 54C8 38 10 14 24 14C28 14 31 16 32 20C33 16 36 14 40 14C54 14 56 38 32 54Z');
+        x.fillStyle = '#e598b0'; x.fill(p); x.lineWidth = 3; x.lineJoin = 'round'; x.strokeStyle = '#1c1b1e'; x.stroke(p);
+        x.strokeStyle = '#fff'; x.lineCap = 'round'; x.beginPath(); x.moveTo(20, 22); x.quadraticCurveTo(23, 18, 27, 19); x.stroke();
+        return c.toDataURL('image/png');
+      } catch(e){ return ''; }
+    };
+    let done = false;
+    const finish = ok => {
+      if (done) return; done = true;
+      const svg = document.querySelector('link[rel=icon][type="image/svg+xml"]'), icons = [];
+      if (ok) icons.push({ src: abs('icon-512.png'), sizes: '512x512', type: 'image/png' });
+      else {
+        const a = png(180), b = png(192), c = png(512);
+        document.getElementById('icon512').remove();
+        if (a) document.getElementById('touchicon').href = a;
+        if (b) icons.push({ src: b, sizes: '192x192', type: 'image/png' });
+        if (c) icons.push({ src: c, sizes: '512x512', type: 'image/png' });
+      }
+      if (svg) icons.push({ src: svg.href, sizes: 'any', type: 'image/svg+xml' });
+      const man = { name: 'VocabNest – Học từ vựng', short_name: 'VocabNest', description: 'Học từ vựng tiếng Anh theo thư viện, folder và mục con', lang: 'vi', start_url: root, display: 'standalone', theme_color: '#f2b8c9', background_color: '#f3ecef', icons };
+      document.getElementById('manifest').href = URL.createObjectURL(new Blob([JSON.stringify(man)], { type: 'application/manifest+json' }));
+    };
+    const im = new Image(); im.onload = () => finish(true); im.onerror = () => finish(false); im.src = abs('icon-512.png');
+    setTimeout(() => finish(false), 3000);
+  } catch(e){}
+})();
 (function(){   // khóa cuộn nền khi có modal / overlay mở (iOS không tôn trọng overflow:hidden trên body)
   const els = ['modal', 'range', 'study', 'gate'].map(i => document.getElementById(i)); let y = 0, on = false;
   const sync = () => {
