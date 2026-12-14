@@ -109,7 +109,7 @@
         <div class="drop-f">.docx · .pdf · .xlsx · .xls · .csv · .txt · .md</div>
       </button>
       <input id="file" type="file" accept=".docx,.pdf,.xlsx,.xls,.csv,.txt,.md" class="hidden">
-      <input id="impFile" type="file" accept=".json,application/json" class="hidden">
+      <input id="impFile" type="file" class="hidden">
       <p id="status" class="text-center text-sm text-slate-500 mt-3 min-h-[1.25rem]"></p>
     </section>
   </div>
@@ -221,17 +221,17 @@ const Bk = {
 // IndexedDB: store 'profiles' (id, name) + 'data' (profileId -> {cur, libs}). Không có IndexedDB thì dự phòng bằng localStorage.
 class Db {
   constructor(db){ this.db = db; }
+  static raw(){   // mở kết nối IndexedDB (có timeout để không treo trên Safari cũ)
+    return new Promise((ok, no) => {
+      const t = setTimeout(() => no(new Error('timeout')), 2500), r = indexedDB.open('vocabnest', 1);
+      r.onupgradeneeded = () => { r.result.createObjectStore('profiles', { keyPath: 'id' }); r.result.createObjectStore('data'); };
+      r.onsuccess = () => { clearTimeout(t); const d = r.result; d.onversionchange = () => d.close(); ok(d); };
+      r.onerror = r.onblocked = () => { clearTimeout(t); no(r.error || new Error('blocked')); };
+    });
+  }
   static async open(){
-    for (let i = 0; i < 2; i++) {   // Safari iOS 14/15: indexedDB.open có thể không phản hồi ở lần đầu -> chờ tối đa vài giây rồi thử lại
-      try {
-        const idb = await new Promise((ok, no) => {
-          const t = setTimeout(() => no(new Error('timeout')), 2500);
-          const r = indexedDB.open('vocabnest', 1);
-          r.onupgradeneeded = () => { r.result.createObjectStore('profiles', { keyPath: 'id' }); r.result.createObjectStore('data'); };
-          r.onsuccess = () => { clearTimeout(t); ok(r.result); }; r.onerror = r.onblocked = () => { clearTimeout(t); no(r.error); };
-        });
-        const d = new Db(idb); await d.adopt(); return d;
-      } catch(e){}
+    for (let i = 0; i < 2; i++) {
+      try { const d = new Db(await Db.raw()); await d.adopt(); return d; } catch(e){}
     }
     return new Db(null);   // không dùng được IndexedDB (chế độ riêng tư...) -> lưu dự phòng bằng localStorage
   }
@@ -243,8 +243,13 @@ class Db {
       localStorage.removeItem('vocabnest.fb.profiles'); localStorage.removeItem('vocabnest.fb.data');
     } catch(e){}
   }
+  // mỗi thao tác = 1 transaction mới, chỉ xong khi tx.oncomplete; kết nối đã bị đóng (Safari iOS sau khi chạy nền) -> mở lại và thử lại 1 lần
   req(st, mode, fn){
-    return new Promise((ok, no) => { const t = this.db.transaction(st, mode), r = fn(t.objectStore(st)); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); });
+    const once = () => new Promise((ok, no) => {
+      const t = this.db.transaction(st, mode), r = fn(t.objectStore(st));
+      t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error || new Error('Giao dịch bị hủy'));
+    });
+    return once().catch(async e => { try { this.db = await Db.raw(); } catch(x){ throw e; } return once(); });
   }
   ls(st){ try { return JSON.parse(localStorage.getItem('vocabnest.fb.' + st)) || {}; } catch(e){ return {}; } }
   async get(st, k){ return this.db ? this.req(st, 'readonly', s => s.get(k)) : this.ls(st)[k]; }
@@ -286,8 +291,8 @@ class Hub {
   save(){ clearTimeout(this.tm); this.tm = setTimeout(() => this.flush(), 250); }
   async flush(){
     clearTimeout(this.tm);
-    try { await this.db.put('data', this.data(), this.pid); this.chk(); }
-    catch(e){ this.warn && this.warn('Không lưu được dữ liệu (bộ nhớ trình duyệt đầy hoặc bị chặn). Hãy xuất .json để sao lưu.', true); }
+    try { await this.db.put('data', this.data(), this.pid); this.chk(); return true; }
+    catch(e){ this.warn && this.warn('Không lưu được dữ liệu (bộ nhớ trình duyệt đầy hoặc bị chặn). Hãy xuất .json để sao lưu.', true); return false; }
   }
   async chk(){
     if (this.shown || Date.now() - (this.ct || 0) < 3e4 || !(navigator.storage && navigator.storage.estimate)) return;
@@ -965,12 +970,12 @@ class UIController {
   bind(){
     const $ = this.$;
     $('btnUpload').onclick = () => $('file').click();
-    $('file').onchange = e => this.onFile(e.target.files[0]);
-    $('impFile').onchange = e => { this.importJson(e.target.files[0]); e.target.value = ''; };
+    $('file').onchange = e => this.pick(e.target, f => this.onFile(f));
+    $('impFile').onchange = e => this.pick(e.target, f => this.importJson(f));
     $('profBtn').onclick = () => this.openProfMenu();
     $('btnExport').onclick = () => this.askExport('profile');
     $('btnNotes').onclick = () => this.openNotes();
-    $('btnLoad').onclick = () => $('impFile').click();
+    $('btnLoad').onclick = () => this.pickImport();
     document.addEventListener('click', e => { if (!e.target.closest('#profMenu, #profBtn')) $('profMenu').classList.add('hidden'); });
     // kéo-thả file vào bất kỳ đâu: .json = nạp / gộp dữ liệu, file từ vựng = tạo folder mới
     let dc = 0; const veil = $('dropVeil'), hasF = e => e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files');
@@ -1028,7 +1033,7 @@ class UIController {
         h('span', { class: 'tag px' }, a.emoji + ' ' + a.name), a.desc && h('span', { class: 'text-sm text-slate-500' }, a.desc),
         h('div', { class: 'ml-auto flex flex-wrap gap-2' },
           btn('⬇ Xuất .json', 'btn-soft', () => this.askExport('library')),
-          btn('⬆ Nhập .json', 'btn-soft', () => this.$('impFile').click()),
+          btn('⬆ Nhập .json', 'btn-soft', () => this.pickImport()),
           btn('✏️ Sửa', 'btn-soft', () => this.openLibForm(a)),
           !a.hw && btn(this.s.del === a.id ? 'Bấm lần nữa để xóa' : '🗑 Xóa', 'btn-soft', () => this.confirm(a.id, () => {
             this.hub.remove(a.id); this.ctx = null; this.s = { view: 'lib', fid: null, ren: null, del: null, open: {}, lvl: null }; this.render();
@@ -1236,20 +1241,40 @@ class UIController {
       btn('⚙ Quản lý tài khoản', 'btn-soft', () => { m.classList.add('hidden'); this.openProfiles(); })));
     m.classList.remove('hidden');
   }
+  pickImport(){ if (this.impBusy) return this.status('⏳ Đang nạp file trước, vui lòng chờ một chút…'); this.$('impFile').click(); }
+  // đọc xong mới reset input (thành công, hủy hay lỗi) để chọn lại cùng file vẫn kích hoạt change
+  async pick(input, fn){
+    const files = [...(input.files || [])];
+    try { for (const f of files) await fn(f); }
+    catch(e){ this.status('Không xử lý được file: ' + ((e && e.message) || e), true); }
+    finally { try { input.value = ''; if (input.value) { input.type = 'text'; input.type = 'file'; } } catch(e){} }
+  }
+  lockImport(on){
+    const i = this.$('impFile'), b = this.$('btnLoad'); i.disabled = on; b.disabled = on;
+    b.textContent = on ? '⏳ Đang nạp…' : '⬆ Nạp dữ liệu';
+  }
   async importJson(file){
     if (!file) return;
-    let o = null; try { o = JSON.parse(await rd(file, 'text')); } catch(e){}
-    let libs = Merge.libs(o);
-    const note = Merge.note(o && o.assign);
-    if (this.tutor && o && o.role === 'student') {   // kết quả học sinh gửi lại: tách thành thư viện riêng, không trộn vào thư viện của gia sư
-      const who = Merge.str(o.name, 24) || 'Học sinh', pid = Merge.str(String(o.pid || who), 40);
-      libs = libs.map(X => ({ ...X, id: 'r-' + pid + '-' + (X.id || uid()), name: '🎒 ' + who + ' – ' + Merge.str(X.name, 24), emoji: '🎒' }));
-    }
-    if (!libs.length && !note) return this.status('File .json này không có dữ liệu VocabNest để nhập – không có gì bị thay đổi.');
-    const r = libs.length ? Merge.into(this.hub, libs) : { add: 0, upd: 0, libs: 0 };
-    if (note) this.hub.addNote(note);
-    this.hub.save(); sfx.play('create'); this.render();
-    this.status('✔ Đã nhập: +' + r.add + ' từ mới, cập nhật ' + r.upd + ' từ, ' + r.libs + ' thư viện mới.' + (note ? ' 📝 Có lời dặn giao bài mới!' : ''));
+    for (let k = 0; this.impBusy && k < 150; k++) await new Promise(r => setTimeout(r, 100));   // đang nạp file khác: chờ lượt
+    this.impBusy = true; this.lockImport(true);
+    try {
+      let txt;
+      try { txt = String(await rd(file, 'text')).replace(/^\uFEFF/, ''); } catch(e){ return this.status('Không đọc được file "' + file.name + '" – hãy thử chọn lại.', true); }
+      let o; try { o = JSON.parse(txt); } catch(e){ return this.status('File "' + file.name + '" không phải JSON hợp lệ: ' + e.message, true); }
+      let libs = Merge.libs(o);
+      const note = Merge.note(o && o.assign);
+      if (this.tutor && o && o.role === 'student') {   // kết quả học sinh gửi lại: tách thành thư viện riêng, không trộn vào thư viện của gia sư
+        const who = Merge.str(o.name, 24) || 'Học sinh', pid = Merge.str(String(o.pid || who), 40);
+        libs = libs.map(X => ({ ...X, id: 'r-' + pid + '-' + (X.id || uid()), name: '🎒 ' + who + ' – ' + Merge.str(X.name, 24), emoji: '🎒' }));
+      }
+      if (!libs.length && !note) return this.status('File "' + file.name + '" không có dữ liệu VocabNest để nhập – không có gì bị thay đổi.');
+      const r = libs.length ? Merge.into(this.hub, libs) : { add: 0, upd: 0, libs: 0 };
+      if (note) this.hub.addNote(note);
+      const saved = await this.hub.flush();   // chờ transaction IndexedDB hoàn tất rồi mới mở khóa nút nạp
+      sfx.play('create'); this.render();
+      this.status('✔ Đã nhập: +' + r.add + ' từ mới, cập nhật ' + r.upd + ' từ, ' + r.libs + ' thư viện mới.' + (note ? ' 📝 Có lời dặn giao bài mới!' : '') + (saved ? '' : ' ⚠ Chưa lưu được vào bộ nhớ trình duyệt.'));
+    } catch(e){ this.status('Nạp file bị lỗi: ' + ((e && e.message) || e), true); }
+    finally { this.impBusy = false; this.lockImport(false); }
   }
   // hồ sơ cục bộ: chuyển / tạo / đổi tên / xóa + sao lưu
   openProfiles(focus){
@@ -1285,7 +1310,7 @@ class UIController {
         h('div', { class: 'flex flex-wrap gap-2' },
           btn('⬇ Xuất hồ sơ này', 'btn-soft', () => this.askExport('profile')),
           btn('⬇ Xuất thư viện đang chọn', 'btn-soft', () => this.askExport('library')),
-          btn('⬆ Nhập .json', 'btn-soft', () => { close(); this.$('impFile').click(); }))),
+          btn('⬆ Nhập .json', 'btn-soft', () => { close(); this.pickImport(); }))),
       msg));
     draw(); M.scrollTop = 0; M.classList.remove('hidden'); if (focus) setTimeout(() => nm.focus());
   }
